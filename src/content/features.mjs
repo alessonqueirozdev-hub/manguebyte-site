@@ -26,7 +26,9 @@ export const areas = [
         'The `AudioSource` trait that device callbacks, graphs and mixers pull audio through, with audio in memory as a source',
         'Vector operations on buffers (`vector`): gain, mixing, ramps, peaks, sums and sample conversions on SSE2, AVX, AVX2, NEON or WebAssembly SIMD, chosen at run time, with the same results on every processor; `AudioBuffer` runs on them',
         '`RenderPool` (`pool`): a fixed set of jobs rendered inside one callback, on workers started up front and on the audio thread, with output bit for bit that of one thread; a wait bounded by a limit, with late jobs dropped and counted, and no allocation or lock on the audio thread. Run and measured on Windows only; the CLAP `thread-pool` extension and macOS audio workgroups are not done',
-        '`Governor` (`governor`): measures each block against its deadline and gives the instrument a budget in cost units for the next one, off when rendering offline, with a quality floor. Tested on a fake clock; on the real clock only on one loaded laptop. No instrument of the framework spends a budget yet, and the wrappers do not turn it off for a host’s offline render',
+        '`Governor` (`governor`): measures each block against its deadline and gives the instrument a budget in cost units for the next one, off when rendering offline, with a quality floor. Tested on a fake clock; on the real clock only on one loaded laptop. `Synth` (with the organ’s voices at three tiers), `Sampler` and `PartialBank` spend a budget when asked to, and the CLAP and VST 3 wrappers mark a host’s offline render, which is rendered whole; the instruments’ use of it is tested with fake clocks only, and the Audio Unit and LV2 wrappers do not mark offline renders yet',
+        'A SIMD register type for processors’ own loops (`simd`, [ADR 0029](repo:docs/adr/0029-simd-registers-and-lookup-tables.md)): 256 bits on every backend, run as SSE2, AVX, AVX2, NEON, WebAssembly SIMD or scalar code with no `unsafe` in the caller, and every operation compared bit for bit with plain Rust on every backend of the machine. CI runs those tests on x86-64 and AArch64, and in WebAssembly with `simd128` through an example',
+        'Lookup tables (`lookup`), built off the audio thread and read without allocating: a table read at a fractional index, a function over a range read linearly or with a four-point cubic, a sine at any phase, and ready-made `tanh` and `exp`. The same bits on every system, with the largest errors written down and tested',
       ],
     },
     pt: {
@@ -42,7 +44,9 @@ export const areas = [
         'O trait `AudioSource`, pelo qual callbacks de dispositivo, grafos e mixers puxam o áudio, com o áudio em memória como uma fonte',
         'Operações vetoriais sobre buffers (`vector`): ganho, mixagem, rampas, picos, somas e conversões de amostras em SSE2, AVX, AVX2, NEON ou SIMD de WebAssembly, escolhidos em tempo de execução, com os mesmos resultados em qualquer processador; o `AudioBuffer` roda sobre elas',
         '`RenderPool` (`pool`): um conjunto fixo de tarefas renderizadas dentro de um único callback, em workers iniciados de antemão e na própria thread de áudio, com saída bit a bit igual à de uma thread só; uma espera limitada, com as tarefas atrasadas descartadas e contadas, e nenhuma alocação nem lock na thread de áudio. Só rodou e só foi medido no Windows; a extensão `thread-pool` do CLAP e os audio workgroups do macOS não foram feitos',
-        '`Governor` (`governor`): mede cada bloco contra o seu prazo e dá ao instrumento um orçamento em unidades de custo para o próximo, desligado na renderização offline, com um piso de qualidade. Testado com um relógio falso; com o relógio real, só num laptop sob carga. Nenhum instrumento do framework gasta um orçamento ainda, e os wrappers não o desligam na renderização offline de um host',
+        '`Governor` (`governor`): mede cada bloco contra o seu prazo e dá ao instrumento um orçamento em unidades de custo para o próximo, desligado na renderização offline, com um piso de qualidade. Testado com um relógio falso; com o relógio real, só num laptop sob carga. `Synth` (com as vozes do órgão em três níveis), `Sampler` e `PartialBank` gastam um orçamento quando se pede, e os wrappers de CLAP e VST 3 marcam a renderização offline de um host, que é renderizada por inteiro; o uso pelos instrumentos foi testado só com relógios falsos, e os wrappers de Audio Unit e LV2 ainda não marcam a renderização offline',
+        'Um tipo de registrador SIMD para os laços dos próprios processadores (`simd`, [ADR 0029](repo:docs/adr/0029-simd-registers-and-lookup-tables.md)): 256 bits em todos os backends, executado como SSE2, AVX, AVX2, NEON, SIMD de WebAssembly ou código escalar sem `unsafe` em quem o usa, e cada operação comparada bit a bit com Rust simples em todos os backends da máquina. O CI roda esses testes em x86-64 e AArch64, e em WebAssembly com `simd128` por um exemplo',
+        'Tabelas de consulta (`lookup`), construídas fora da thread de áudio e lidas sem alocar: uma tabela lida num índice fracionário, uma função sobre uma faixa lida de forma linear ou com um cúbico de quatro pontos, um seno em qualquer fase, e `tanh` e `exp` já prontos. Os mesmos bits em qualquer sistema, com os maiores erros escritos e testados',
       ],
     },
   },
@@ -291,11 +295,11 @@ export const areas = [
     crates: ['manguebyte-gfx', 'manguebyte-ui', 'manguebyte-window', 'manguebyte-gui'],
     en: {
       name: 'Editors and interfaces',
-      lead: 'Editors and application windows drawn on the CPU, opened in a child of the host’s window or in a window of their own, on Win32 so far, and tested in CI. By hand, Mangue Pluck’s CLAP editor has been opened in REAPER on Windows.',
+      lead: 'Editors and application windows drawn on the CPU, opened in a child of the host’s window on Win32 or in a window of their own on Win32 and X11, and tested in CI. X11 child windows exist, but no plugin wrapper opens an editor in one yet. By hand, Mangue Pluck’s CLAP editor has been opened in REAPER on Windows.',
       items: [
         'The editor interfaces of both formats, CLAP’s `gui` extension and VST 3’s `IPlugView`, tested through their real interfaces',
-        'Windows on Win32 that present only what changed, and a headless backend that lets a test drive a window on any system',
-        'Application windows on Win32, with their loop, close requests, size limits, monitor changes and the program’s icon; timers of the application, on its thread, whether or not a window is shown; files dropped from other programs onto widgets; and the open, folder and save dialogs. Tested headless and with real Win32 windows; showing the dialogs and a real drag from the file manager are left to a person, and no such run is recorded',
+        'Windows that present only what changed, and a headless backend that lets a test drive a window on any system. Child windows of a host’s window on Win32 and on X11, with the same handler, events and presenting. The X11 ones speak the protocol through `x11rb` in pure Rust and are driven from the host’s loop, and are tested against `Xvfb` with no window manager. No plugin wrapper or `manguebyte-gui` opens an editor in an X11 child window yet, and child windows have no clipboard or drops. There are none on macOS yet',
+        'Application windows on Win32, with their loop, close requests, size limits, monitor changes and the program’s icon; timers of the application, on its thread, whether or not a window is shown; files dropped from other programs onto widgets; and the open, folder and save dialogs. Tested headless and with real Win32 windows; showing the dialogs and a real drag from the file manager are left to a person, and no such run is recorded. On X11, application windows too, with the clipboard and files and text dropped from other programs (XDND), tested against `Xvfb` and not yet with a real window manager, another program’s clipboard or a real drag, and with no file dialogs; on macOS, application windows, the clipboard, dialogs and drops are not there yet',
         '2D drawing on the CPU: paths, gradients, images, clips and layers, recorded as a scene; shadows and glows, blurred once and cached; text with an embedded Inter subset',
         'Widgets: label, knob, slider, toggle, meter and canvas; a text field and values typed into knobs and sliders; popup menus, a combo box, hover and tooltips',
         'Scroll views; lists of rows the application keeps, with only those in sight drawn (tested with 100 000), selection and typing to find a row; drag and drop inside the interface; pictures fitted and sharp at 2x. Rows are one height; no dragging out of the window, drag and drop by keyboard or multi-line text',
@@ -310,11 +314,11 @@ export const areas = [
     },
     pt: {
       name: 'Editores e interfaces',
-      lead: 'Editores e janelas de aplicativo desenhados na CPU, abertos numa janela filha da janela do host ou numa janela própria, por enquanto no Win32, e testados no CI. À mão, o editor CLAP do Mangue Pluck já foi aberto no REAPER para Windows.',
+      lead: 'Editores e janelas de aplicativo desenhados na CPU, abertos numa janela filha da janela do host no Win32 ou numa janela própria no Win32 e no X11, e testados no CI. As janelas filhas do X11 existem, mas nenhum wrapper de plugin abre um editor numa delas ainda. À mão, o editor CLAP do Mangue Pluck já foi aberto no REAPER para Windows.',
       items: [
         'As interfaces de editor dos dois formatos, a extensão `gui` do CLAP e o `IPlugView` do VST 3, testadas pelas interfaces reais',
-        'Janelas no Win32 que só redesenham o que mudou, e um backend sem tela que deixa um teste conduzir uma janela em qualquer sistema',
-        'Janelas de aplicativo no Win32, com o seu loop de mensagens, pedidos de fechamento, limites de tamanho, mudanças de monitor e o ícone do programa; timers do aplicativo, na thread dele, com ou sem uma janela à mostra; arquivos soltos de outros programas sobre os widgets; e os diálogos de abrir, de pasta e de salvar. Testados sem tela e com janelas Win32 de verdade; mostrar os diálogos e um arrasto de verdade a partir do gerenciador de arquivos ficam para uma pessoa, e nenhum teste assim está registrado',
+        'Janelas que só redesenham o que mudou, e um backend sem tela que deixa um teste conduzir uma janela em qualquer sistema. Janelas filhas da janela do host no Win32 e no X11, com o mesmo tratador, os mesmos eventos e a mesma apresentação. As do X11 falam o protocolo pelo `x11rb`, em Rust puro, são conduzidas pelo loop do host e são testadas contra o `Xvfb`, sem gerenciador de janelas. Nenhum wrapper de plugin nem o `manguebyte-gui` abre um editor numa janela filha do X11 ainda, e as janelas filhas não têm área de transferência nem soltar arquivos. No macOS ainda não existem',
+        'Janelas de aplicativo no Win32, com o seu loop de mensagens, pedidos de fechamento, limites de tamanho, mudanças de monitor e o ícone do programa; timers do aplicativo, na thread dele, com ou sem uma janela à mostra; arquivos soltos de outros programas sobre os widgets; e os diálogos de abrir, de pasta e de salvar. Testados sem tela e com janelas Win32 de verdade; mostrar os diálogos e um arrasto de verdade a partir do gerenciador de arquivos ficam para uma pessoa, e nenhum teste assim está registrado. No X11, também janelas de aplicativo, com a área de transferência e com arquivos e texto soltos de outros programas (XDND), testadas contra o `Xvfb` e ainda não com um gerenciador de janelas de verdade, a área de transferência de outro programa ou um arrasto de verdade, e sem diálogos de arquivo; no macOS, janelas de aplicativo, área de transferência, diálogos e soltar arquivos ainda não existem',
         'Desenho 2D na CPU: caminhos, gradientes, imagens, recortes e camadas, gravados como uma cena; sombras e brilhos, desfocados uma vez só e guardados em cache; texto com um subconjunto embutido da Inter',
         'Widgets: rótulo, knob, slider, chave, medidor e canvas; um campo de texto e valores digitados nos knobs e sliders; menus popup, combo box, hover e dicas',
         'Views com rolagem; listas de linhas que o aplicativo mantém, com só as que estão à vista desenhadas (testado com 100 000), seleção e digitação para achar uma linha; arrastar e soltar dentro da interface; imagens ajustadas e nítidas em 2x. Todas as linhas têm a mesma altura; não há arrastar para fora da janela, arrastar e soltar pelo teclado nem texto em várias linhas',
@@ -340,7 +344,7 @@ export const areas = [
         'Every event on its frame, and nothing allocated while processing',
         'The notes and MIDI a hosted plugin sends read on their frames in all four formats, through one `AnyProcessor::output_events`; LV2 and AU plugins send MIDI 1.0',
         'A hosted plugin’s auxiliary output buses read in all four formats (`process_with_aux` on each processor) and switched before activation in CLAP, VST 3 and LV2; tested against the framework’s own wrappers only, and not yet in the one interface or the graph, whose nodes have one output',
-        'The editors of hosted CLAP and VST 3 plugins opened inside a window of the application’s own, through the same methods for both: open, resize, rescale, close, with the editor’s requests and timers through `pump`. Tested in real Win32 windows, where a knob dragged in each format reaches the hosted processor; not yet on macOS or Linux, and no LV2 or AU editors',
+        'The editors of hosted CLAP and VST 3 plugins opened inside a window of the application’s own, through the same methods for both: open, resize, rescale, close, with the editor’s requests and timers through `pump`. Tested in real Win32 windows, where a knob dragged in each format reaches the hosted processor; not yet on Linux or macOS, and no LV2 or AU editors',
         'Thread rules in the types: state cannot be loaded from the audio thread',
         'Scanning: the plugins installed on a system listed in a process of their own, so one that crashes or hangs is reported and the host goes on, with a cache of what was found',
       ],
@@ -354,7 +358,7 @@ export const areas = [
         'Cada evento no seu frame, e nada alocado durante o processamento',
         'As notas e o MIDI que um plugin hospedado manda, lidos nos seus frames nos quatro formatos, por um único `AnyProcessor::output_events`; plugins LV2 e AU mandam MIDI 1.0',
         'Os barramentos auxiliares de saída de um plugin hospedado lidos nos quatro formatos (`process_with_aux` em cada processador) e ligados ou desligados antes da ativação no CLAP, no VST 3 e no LV2; testados só contra os wrappers do próprio framework, e ainda fora da interface única e do grafo, cujos nós têm uma saída',
-        'Os editores de plugins CLAP e VST 3 hospedados abertos dentro de uma janela do próprio aplicativo, pelos mesmos métodos nos dois: abrir, redimensionar, mudar a escala, fechar, com os pedidos e os timers do editor pelo `pump`. Testado em janelas Win32 de verdade, onde um knob arrastado em cada formato chega ao processador hospedado; ainda não no macOS nem no Linux, e sem editores LV2 ou AU',
+        'Os editores de plugins CLAP e VST 3 hospedados abertos dentro de uma janela do próprio aplicativo, pelos mesmos métodos nos dois: abrir, redimensionar, mudar a escala, fechar, com os pedidos e os timers do editor pelo `pump`. Testado em janelas Win32 de verdade, onde um knob arrastado em cada formato chega ao processador hospedado; ainda não no Linux nem no macOS, e sem editores LV2 ou AU',
         'Regras de thread nos tipos: o estado não pode ser carregado a partir da thread de áudio',
         'Varredura: os plugins instalados no sistema são listados num processo à parte, de modo que um que trave ou caia é informado e o host segue em frente, com um cache do que foi encontrado',
       ],
@@ -496,12 +500,13 @@ export const areas = [
   },
   {
     id: 'devices',
-    crates: ['manguebyte-devices', 'manguebyte-ump-io'],
+    crates: ['manguebyte-devices', 'manguebyte-wasapi', 'manguebyte-ump-io'],
     en: {
       name: 'Devices',
       lead: 'Sound cards and MIDI ports, and an engine that plays on while the device changes under it.',
       items: [
-        'Audio hosts: WASAPI, CoreAudio, ALSA, AAudio, and JACK behind a feature; ASIO through the GPLv3 crate below, or through `cpal`’s own `asio` feature, which a closed-source application turns on with an SDK it licenses itself; device listing and selection',
+        'Audio hosts: WASAPI, WASAPI exclusive, CoreAudio, ALSA, AAudio, and JACK behind a feature; ASIO through the GPLv3 crate below, or through `cpal`’s own `asio` feature, which a closed-source application turns on with an SDK it licenses itself; device listing and selection',
+        'WASAPI’s exclusive mode as a host of its own, with the COM calls in `manguebyte-wasapi` (which `manguebyte-devices` cannot make, since it forbids `unsafe`): a device plays or records for this program alone, without the Windows mixer, on a period down to its shortest (3 ms on the development machine’s Realtek output, where shared mode adds about 10 ms of its own), on its own “Pro Audio” thread and in the device’s own sample format. Output, input and duplex, duplex being two streams joined by the bridge that follows the drift between clocks; a driver that refuses it, Windows’ Bluetooth audio among them, is reported, not worked around. The host is tested in CI with stand-ins for devices, and the COM code is compiled and its constants checked on Windows. Output has run on a real device, but not since input was added; no capture or duplex stream has run on one yet',
         'Playback, recording and full-duplex streams that follow the drift between two devices’ clocks, in any hardware sample format, with timing and latency in every callback',
         'A device manager that saves its setup and restores it with fallbacks, and follows devices as they are plugged in and out (by polling)',
         'Devices changed under a running engine without stopping it or preparing it again, crossfading where two devices can play at once',
@@ -516,7 +521,8 @@ export const areas = [
       name: 'Dispositivos',
       lead: 'Placas de som e portas MIDI, e um motor que continua tocando enquanto o dispositivo muda por baixo dele.',
       items: [
-        'Hosts de áudio: WASAPI, CoreAudio, ALSA, AAudio e, atrás de uma feature, JACK; ASIO pelo crate sob a GPLv3 mais abaixo, ou pela feature `asio` do próprio `cpal`, que um aplicativo de código fechado liga com um SDK que ele mesmo licencia; listagem e seleção de dispositivos',
+        'Hosts de áudio: WASAPI, WASAPI exclusivo, CoreAudio, ALSA, AAudio e, atrás de uma feature, JACK; ASIO pelo crate sob a GPLv3 mais abaixo, ou pela feature `asio` do próprio `cpal`, que um aplicativo de código fechado liga com um SDK que ele mesmo licencia; listagem e seleção de dispositivos',
+        'O modo exclusivo do WASAPI como um host próprio, com as chamadas COM no `manguebyte-wasapi` (que o `manguebyte-devices` não pode fazer, já que proíbe `unsafe`): um dispositivo toca ou grava só para este programa, sem o mixer do Windows, num período que chega ao mais curto que ele aceita (3 ms na saída Realtek da máquina de desenvolvimento, onde o modo compartilhado soma cerca de 10 ms), na sua própria thread “Pro Audio” e no formato de amostra do próprio dispositivo. Saída, entrada e duplex, o duplex sendo dois streams unidos pela ponte que acompanha o desvio entre os relógios; um driver que o recusa, como o áudio Bluetooth do Windows, é informado, não contornado. O host é testado no CI com dispositivos de mentira, e o código COM é compilado e as suas constantes conferidas no Windows. A saída já rodou num dispositivo real, mas não depois que a entrada foi acrescentada; nenhum stream de captura ou duplex rodou ainda num dispositivo real',
         'Streams de reprodução, gravação e full-duplex que acompanham o desvio entre os relógios de dois dispositivos, em qualquer formato de amostra do hardware, com tempo e latência em cada callback',
         'Um gerenciador de dispositivos que salva a configuração e a restaura com alternativas, e acompanha os dispositivos conforme são plugados e desplugados (por consulta periódica)',
         'Dispositivos trocados por baixo de um motor em execução sem pará-lo nem prepará-lo de novo, com crossfade quando dois dispositivos podem tocar ao mesmo tempo',
@@ -585,7 +591,7 @@ export const areas = [
 export const missing = {
   en: [
     'Editors tried in hosts: by hand, only Mangue Pluck’s CLAP editor has been opened, in REAPER on Windows; working its knobs there, the VST 3 editors and Mangue Duck’s are still to be tried',
-    'Editor windows on macOS and Linux',
+    'Windows on macOS; editors in hosts on Linux, where X11 child windows exist but no wrapper opens an editor in one; and file dialogs on Linux',
     'LV2 run by any host but the framework’s own or checked by `lv2lint`; LV2 editors',
     'Audio Units loaded in a DAW; AU editors and MIDI 2.0 output',
     'The Aratu Bridge in other DAWs and browsers',
@@ -599,7 +605,7 @@ export const missing = {
   ],
   pt: [
     'Editores experimentados em hosts: à mão, só o editor CLAP do Mangue Pluck foi aberto, no REAPER para Windows; mexer nos knobs dele ali, os editores VST 3 e o do Mangue Duck ainda estão por experimentar',
-    'Janelas de editor em macOS e Linux',
+    'Janelas no macOS; editores em hosts no Linux, onde as janelas filhas do X11 existem mas nenhum wrapper abre um editor numa delas; e diálogos de arquivo no Linux',
     'LV2 rodando num host além do próprio framework, ou conferido pelo `lv2lint`; editores LV2',
     'Audio Units carregados numa DAW; editores AU e saída de MIDI 2.0',
     'O Aratu Bridge em outras DAWs e outros navegadores',

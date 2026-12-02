@@ -307,6 +307,14 @@ export const proofs = {
   'ump-debt': { file: 'docs/TECH_DEBT.md', find: '| 90 | ', name: 'TECH_DEBT item 90' },
   'plugin-extras-debt': { file: 'docs/TECH_DEBT.md', find: '| 91 | ', name: 'TECH_DEBT item 91' },
 
+  // Windows on Linux
+  'ci-window-x11': { file: '.github/workflows/ci.yml', find: '  window-probe-x11:', name: 'CI job: Window probe (X11)' },
+  'x11-tests': { file: 'crates/manguebyte-window/tests/x11.rs', name: 'manguebyte-window/tests/x11.rs' },
+  'x11-app-tests': { file: 'crates/manguebyte-window/tests/x11_app.rs', name: 'manguebyte-window/tests/x11_app.rs' },
+
+  // WASAPI's exclusive mode
+  'wasapi-exclusive-tests': { file: 'crates/manguebyte-devices/tests/exclusive.rs', name: 'manguebyte-devices/tests/exclusive.rs' },
+
   // Audio Units
   'ci-au': { file: '.github/workflows/ci.yml', find: '  au:', name: 'CI job: Audio Unit validation (auval)' },
   'au-effect': {
@@ -420,6 +428,30 @@ export const proofs = {
     find: 'fn every_feature_is_taught_in_every_language(',
   },
   'aratu-vision': { repo: 'aratu', file: 'docs/VISION.md', name: 'aratu/docs/VISION.md' },
+  'aratu-licence': {
+    repo: 'aratu',
+    file: 'README.md',
+    find: 'Aratu is free software under the [GNU Affero General Public License,',
+    name: 'aratu/README.md: Licence',
+  },
+  'aratu-daw': {
+    repo: 'aratu',
+    file: 'docs/DESIGN-NOTES.md',
+    find: '## Playing in a DAW (19 October 2026)',
+    name: 'aratu/docs/DESIGN-NOTES.md: Playing in a DAW',
+  },
+  'aratu-engine-update': {
+    repo: 'aratu',
+    file: 'docs/DESIGN-NOTES.md',
+    find: '## Manguebyte 0.2.0 in the browser (28 November 2026)',
+    name: 'aratu/docs/DESIGN-NOTES.md: Manguebyte 0.2.0 in the browser',
+  },
+  'aratu-engine-ci': {
+    repo: 'aratu',
+    file: '.github/workflows/engine.yml',
+    find: '  sound:',
+    name: 'Aratu CI: the engine checks',
+  },
   'aratu-manual-parses': {
     repo: 'aratu',
     file: 'crates/aratu/tests/manual.rs',

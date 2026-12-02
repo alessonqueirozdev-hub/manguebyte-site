@@ -13,12 +13,12 @@ export default {
   // and, at a release, `release`; run
   // `node tools/sync.mjs`, review the content files, then build.
   source: {
-    commit: '46ec338afa0316908bd47653b823a3d939d83dd0',
-    date: '2026-11-12',
+    commit: 'fad73cf65e26a3a9ce2dc04a4f7a65b7e56fc79a',
+    date: '2026-12-02',
     // The GitHub Actions run of that commit, for the "green in CI" links.
-    ciRun: '43251697233',
+    ciRun: '46787645049',
     // How many jobs that run has, all of which passed.
-    ciJobs: 29,
+    ciJobs: 30,
     // The latest release, and where it was published. Today the pinned
     // commit is the release itself, v0.2.0, and the pages that name the
     // release say that what they describe is on crates.io. If the pin moves
@@ -37,7 +37,7 @@ export default {
   related: {
     aratu: {
       repo: 'alessonqueirozdev-hub/aratu',
-      commit: '0822eee795128d42af1cde3ef1aa17366aabe8cf',
+      commit: '2a2c95ac7f4af3562df61f4d38d4c68927ba672a',
       // The web editor, published from that repository with GitHub Pages
       // on its own domain. The book is there too, as pages to read, at
       // <language>/manual/ and <language>/learn/.
@@ -48,10 +48,10 @@ export default {
       repo: 'alessonqueirozdev-hub/Caecilia',
       // Where the installers are published. Each system is listed in the
       // page's text only once it has a file there.
-      release: 'https://github.com/alessonqueirozdev-hub/Caecilia/releases/tag/v2.0.0-alpha.0',
-      windows: 'https://github.com/alessonqueirozdev-hub/Caecilia/releases/download/v2.0.0-alpha.0/Caecilia-Setup-2.0.0-alpha.0-x64.exe',
+      release: 'https://github.com/alessonqueirozdev-hub/Caecilia/releases/tag/v2.0.0-alpha.1',
+      windows: 'https://github.com/alessonqueirozdev-hub/Caecilia/releases/download/v2.0.0-alpha.1/Caecilia-Setup-2.0.0-alpha.1-x64.exe',
       // The address of each system's installer, once it has one.
-      linux: null,
+      linux: 'https://github.com/alessonqueirozdev-hub/Caecilia/releases/download/v2.0.0-alpha.1/Caecilia-2.0.0-alpha.1-linux-x86_64.tar.gz',
       macos: null,
       playlist: 'PLeH-pPhG59Eo',
       videos: ['inWo58q_7Nk', 'JHh-7zB8bJQ', 'mVf4Q_gmbrA', '2raCsKsKtAI'],

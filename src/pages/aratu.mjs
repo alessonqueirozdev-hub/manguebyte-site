@@ -40,6 +40,8 @@ export function render(ctx) {
         ${proofList(['bridge-same-bits', 'bridge-hosted', 'bridge-heap', 'host-tests-19', 'bridge-debt'])}
         <h2 id="name">${inline(page.nameHeading)}</h2>
         <p>${text(page.name)}</p>
+        <h2 id="licence">${escape(page.licenceHeading)}</h2>
+        <p>${text(page.licence)}</p>
       </div>
       <div>
         <h2 class="small-heading" id="taste">${escape(page.tasteHeading)}</h2>

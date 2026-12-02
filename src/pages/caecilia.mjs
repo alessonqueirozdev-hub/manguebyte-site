@@ -6,7 +6,7 @@ import { icon } from '../lib/site.mjs';
 export function render(ctx) {
   const { t, text, asset, sectionHead, config } = ctx;
   const page = t.caecilia;
-  const { release, windows, playlist, videos, repo } = config.related.caecilia;
+  const { release, windows, linux, playlist, videos, repo } = config.related.caecilia;
   const downloads = html`<ul class="downloads">
     ${page.systems.map((system) => {
       const address = config.related.caecilia[system.id];
@@ -23,6 +23,7 @@ export function render(ctx) {
     text(
       paragraph
         .replace('(caecilia-windows)', `(${windows})`)
+        .replace('(caecilia-linux)', `(${linux})`)
         .replace('(caecilia-release)', `(${release})`)
         .replace('(caecilia-v1)', `(https://github.com/${repo}/tree/v1-cpp-final)`)
         .replace('(caecilia-playlist)', `(https://www.youtube.com/playlist?list=${playlist})`),
@@ -36,6 +37,7 @@ export function render(ctx) {
         <p class="lede">${text(page.lede)}</p>
         <p class="actions">
           <a class="button button-primary" href="${escape(windows)}">${escape(page.download)}${icon('out')}</a>
+          ${linux ? `<a class="button button-primary" href="${escape(linux)}">${escape(page.downloadLinux)}${icon('out')}</a>` : ''}
           <a class="button" href="https://github.com/${escape(repo)}">${escape(page.source)}${icon('out')}</a>
         </p>
         <p class="young">${text(page.status)}</p>
@@ -74,7 +76,7 @@ export function render(ctx) {
         ${page.what.map((paragraph) => `<p>${text(paragraph)}</p>`)}
         <h2 id="download">${escape(page.downloadHeading)}</h2>
         ${downloads}
-        ${page.downloadBody.map((paragraph) => `<p>${linked(paragraph)}</p>`)}
+        ${[...page.downloadBody, ...(linux ? page.downloadBodyLinux : [])].map((paragraph) => `<p>${linked(paragraph)}</p>`)}
       </div>
     </div>
   </section>

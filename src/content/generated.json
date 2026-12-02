@@ -1,13 +1,13 @@
 {
-  "commit": "46ec338afa0316908bd47653b823a3d939d83dd0",
+  "commit": "fad73cf65e26a3a9ce2dc04a4f7a65b7e56fc79a",
   "related": {
-    "aratu": "0822eee795128d42af1cde3ef1aa17366aabe8cf"
+    "aratu": "2a2c95ac7f4af3562df61f4d38d4c68927ba672a"
   },
   "proofs": {
     "automation-harness": {
       "repo": null,
       "file": "crates/manguebyte-plugin/src/harness.rs",
-      "line": 694,
+      "line": 711,
       "name": "automation_lands_on_its_exact_frame_and_updates_the_parameter",
       "test": true
     },
@@ -56,7 +56,7 @@
     "outside-changes": {
       "repo": null,
       "file": "crates/manguebyte-plugin/src/harness.rs",
-      "line": 738,
+      "line": 755,
       "name": "changes_made_outside_the_host_reach_the_plugin_as_events",
       "test": true
     },
@@ -98,14 +98,14 @@
     "per-note": {
       "repo": null,
       "file": "crates/manguebyte-dsp/src/synth.rs",
-      "line": 1040,
+      "line": 1543,
       "name": "expression_and_modulation_reach_one_note_and_parameters_reach_all",
       "test": true
     },
     "per-note-overlap": {
       "repo": null,
       "file": "crates/manguebyte-dsp/src/synth.rs",
-      "line": 991,
+      "line": 1494,
       "name": "notes_with_identifiers_overlap_on_one_key_and_end_separately",
       "test": true
     },
@@ -434,7 +434,7 @@
     "reaper-render": {
       "repo": null,
       "file": "docs/TECH_DEBT.md",
-      "line": 141,
+      "line": 145,
       "name": "TECH_DEBT: the REAPER renders, paid back",
       "test": false
     },
@@ -497,7 +497,7 @@
     "midi-out-standalone": {
       "repo": null,
       "file": "crates/manguebyte-standalone/src/engine.rs",
-      "line": 742,
+      "line": 764,
       "name": "notes_the_plugin_sends_reach_the_midi_output",
       "test": true
     },
@@ -529,10 +529,38 @@
       "name": "TECH_DEBT item 91",
       "test": false
     },
+    "ci-window-x11": {
+      "repo": null,
+      "file": ".github/workflows/ci.yml",
+      "line": 543,
+      "name": "CI job: Window probe (X11)",
+      "test": false
+    },
+    "x11-tests": {
+      "repo": null,
+      "file": "crates/manguebyte-window/tests/x11.rs",
+      "line": null,
+      "name": "manguebyte-window/tests/x11.rs",
+      "test": false
+    },
+    "x11-app-tests": {
+      "repo": null,
+      "file": "crates/manguebyte-window/tests/x11_app.rs",
+      "line": null,
+      "name": "manguebyte-window/tests/x11_app.rs",
+      "test": false
+    },
+    "wasapi-exclusive-tests": {
+      "repo": null,
+      "file": "crates/manguebyte-devices/tests/exclusive.rs",
+      "line": null,
+      "name": "manguebyte-devices/tests/exclusive.rs",
+      "test": false
+    },
     "ci-au": {
       "repo": null,
       "file": ".github/workflows/ci.yml",
-      "line": 449,
+      "line": 459,
       "name": "CI job: Audio Unit validation (auval)",
       "test": false
     },
@@ -742,21 +770,21 @@
     "aratu-book-works": {
       "repo": "aratu",
       "file": "crates/aratu/tests/book.rs",
-      "line": 125,
+      "line": 127,
       "name": "every_block_of_the_book_works",
       "test": true
     },
     "aratu-book-languages": {
       "repo": "aratu",
       "file": "crates/aratu/tests/book.rs",
-      "line": 170,
+      "line": 172,
       "name": "every_exercise_sounds_the_same_in_every_language",
       "test": true
     },
     "aratu-book-features": {
       "repo": "aratu",
       "file": "crates/aratu/tests/book.rs",
-      "line": 386,
+      "line": 422,
       "name": "every_feature_is_taught_in_every_language",
       "test": true
     },
@@ -767,31 +795,59 @@
       "name": "aratu/docs/VISION.md",
       "test": false
     },
+    "aratu-licence": {
+      "repo": "aratu",
+      "file": "README.md",
+      "line": 132,
+      "name": "aratu/README.md: Licence",
+      "test": false
+    },
+    "aratu-daw": {
+      "repo": "aratu",
+      "file": "docs/DESIGN-NOTES.md",
+      "line": 1213,
+      "name": "aratu/docs/DESIGN-NOTES.md: Playing in a DAW",
+      "test": false
+    },
+    "aratu-engine-update": {
+      "repo": "aratu",
+      "file": "docs/DESIGN-NOTES.md",
+      "line": 1279,
+      "name": "aratu/docs/DESIGN-NOTES.md: Manguebyte 0.2.0 in the browser",
+      "test": false
+    },
+    "aratu-engine-ci": {
+      "repo": "aratu",
+      "file": ".github/workflows/engine.yml",
+      "line": 83,
+      "name": "Aratu CI: the engine checks",
+      "test": false
+    },
     "aratu-manual-parses": {
       "repo": "aratu",
       "file": "crates/aratu/tests/manual.rs",
-      "line": 46,
+      "line": 48,
       "name": "every_example_in_the_manual_parses",
       "test": true
     },
     "aratu-manual-checks": {
       "repo": "aratu",
       "file": "crates/aratu/tests/manual.rs",
-      "line": 75,
+      "line": 77,
       "name": "every_example_in_the_manual_checks",
       "test": true
     },
     "aratu-examples-play": {
       "repo": "aratu",
       "file": "crates/aratu/tests/examples.rs",
-      "line": 10,
+      "line": 12,
       "name": "every_example_compiles_cleanly_and_plays",
       "test": true
     },
     "aratu-schedule": {
       "repo": "aratu",
       "file": "crates/aratu/tests/schedule.rs",
-      "line": 100,
+      "line": 102,
       "name": "the_rhythm_rules_place_parts_exactly",
       "test": true
     },
@@ -1001,8 +1057,8 @@
       "lang": "rust",
       "ranges": [
         [
-          693,
-          711
+          710,
+          728
         ]
       ],
       "lines": [
@@ -1333,8 +1389,8 @@
       "lang": "toml",
       "ranges": [
         [
-          167,
-          168
+          170,
+          171
         ]
       ],
       "lines": [
@@ -1352,8 +1408,8 @@
       "lang": "bash",
       "ranges": [
         [
-          179,
-          180
+          182,
+          183
         ]
       ],
       "lines": [
@@ -1371,8 +1427,8 @@
       "lang": "rust",
       "ranges": [
         [
-          187,
-          204
+          190,
+          207
         ]
       ],
       "lines": [
@@ -1438,8 +1494,8 @@
       "lang": "rust",
       "ranges": [
         [
-          210,
-          227
+          213,
+          230
         ]
       ],
       "lines": [

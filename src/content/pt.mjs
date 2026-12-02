@@ -56,7 +56,7 @@ export default {
       'O Manguebyte é jovem. A versão {version} é a segunda publicada no crates.io. O que existe está testado e dá para usar, mas cobre uma parte pequena do caminho, a API vai mudar antes da versão 1.0, e dos editores de plugin só um foi aberto num host à mão.',
     sourceTitle: 'De onde este site tira os fatos',
     source:
-      'Cada afirmação, cada link de prova e cada trecho de código daqui foi lido do repositório do framework no commit [{commit}]({commitUrl}) ({date}), em que [os {ciJobs} jobs de CI passaram]({ciUrl}). Esse commit é o da [versão {version}]({releaseUrl}), então o que se descreve aqui é o que está no crates.io. O repositório é a autoridade; se os dois divergirem, é o site que está desatualizado.',
+      'Cada afirmação, cada link de prova e cada trecho de código daqui foi lido do repositório do framework no commit [{commit}]({commitUrl}) ({date}), em que [os {ciJobs} jobs de CI passaram]({ciUrl}). Esse commit vem depois da [versão {version}]({releaseUrl}), commit `{releaseCommit}`, então nem tudo o que se descreve aqui está no crates.io ainda: o orçamento de processador gasto pelos instrumentos, um tipo de registrador SIMD e tabelas de consulta, o modo exclusivo do WASAPI e o seu crate `manguebyte-wasapi` e janelas no Linux, listados em “Unreleased” no [changelog](repo:CHANGELOG.md), por enquanto só estão no repositório. O repositório é a autoridade; se os dois divergirem, é o site que está desatualizado.',
     legalTitle: 'Nomes e marcas',
     legal:
       'O Manguebyte é um projeto independente. Não é afiliado, patrocinado nem endossado pelos criadores do JUCE, pela Steinberg, pela Apple, pela Avid, pela Cockos ou pelo projeto CLAP. JUCE é marca do seu respectivo dono e CLAP é o nome do seu próprio projeto; os dois são citados apenas para descrever o que este framework pretende ser e com o que ele trabalha. VST é marca registrada da Steinberg Media Technologies GmbH. ASIO é marca da Steinberg Media Technologies GmbH, registrada na Europa e em outros países. Audio Units, Mac e macOS são marcas da Apple Inc. AAX e Pro Tools são marcas da Avid Technology, Inc. REAPER é marca da Cockos Incorporated.',
@@ -177,7 +177,7 @@ export default {
 
     today: {
       heading: 'O que já existe',
-      intro: 'Vinte e sete crates que funcionam juntos, cada um utilizável sozinho, um deles uma ferramenta de linha de comando. Todos estão no crates.io na versão {version}, com a documentação no docs.rs. O `manguebyte-core` não tem nenhuma dependência.',
+      intro: 'Vinte e oito crates que funcionam juntos, cada um utilizável sozinho, um deles uma ferramenta de linha de comando. Vinte e sete estão no crates.io na versão {version}, com a documentação no docs.rs; o `manguebyte-wasapi` veio depois dessa versão e está só no repositório. O `manguebyte-core` não tem nenhuma dependência.',
       more: 'Todos os recursos, por área',
     },
 
@@ -258,7 +258,7 @@ export default {
     aheadOutro:
       'O [JUCE_PARITY.md](repo:docs/JUCE_PARITY.md) acompanha essa distância módulo a módulo, e o [roadmap](/roadmap/) diz em que ordem ela está sendo fechada.',
     sourceNote:
-      'Esta página segue o [docs/BEYOND_JUCE.md](repo:docs/BEYOND_JUCE.md) do repositório no commit `{commit}`. Quatro limites dizem um pouco mais, ou algo mais novo, a partir de outros documentos do repositório: o da seção 2 cita o que o teste no REAPER encontrou; o da seção 5 acrescenta, a partir do [TECH_DEBT.md](repo:docs/TECH_DEBT.md), como o CI confere as portas que falam MIDI 2.0, e que nenhum aparelho MIDI 2.0 foi experimentado; o da seção 6 diz, como o README, que o lilv carrega os plugins LV2 no CI; e o da seção 9 diz, também como o README, que um crate opcional está sob a GPLv3.',
+      'Esta página segue o [docs/BEYOND_JUCE.md](repo:docs/BEYOND_JUCE.md) do repositório no commit `{commit}`. Quatro limites dizem um pouco mais, ou algo mais novo, a partir de outros documentos do repositório: o da seção 2 cita o que o teste no REAPER encontrou; o da seção 5 acrescenta, a partir do [TECH_DEBT.md](repo:docs/TECH_DEBT.md), como o CI confere as portas que falam MIDI 2.0, e que nenhum aparelho MIDI 2.0 foi experimentado; o da seção 6 diz, como o README, que o lilv carrega os plugins LV2 no CI; e o da seção 9 diz, também como o README, que um crate opcional está sob a GPLv3. A última lista, a do que o JUCE tem à frente, deixa de fora os wrappers de SIMD e as tabelas de consulta, que aquele documento ainda cita: o [changelog](repo:CHANGELOG.md) e o [roadmap](repo:ROADMAP.md) dizem que o Manguebyte já os tem.',
   },
 
   features: {
@@ -268,7 +268,7 @@ export default {
     kicker: 'Recursos',
     heading: 'O que existe hoje',
     intro: [
-      'Vinte e sete crates, projetados para funcionar juntos e utilizáveis cada um por si: use o framework inteiro, ou só o tipo de buffer. Tudo o que está listado aqui está no repositório no commit `{commit}`, coberto pelos testes dele, e publicado: os vinte e sete crates estão no [crates.io]({crateUrl}) na versão {version}, com a documentação no [docs.rs]({docsUrl}).',
+      'Vinte e oito crates, projetados para funcionar juntos e utilizáveis cada um por si: use o framework inteiro, ou só o tipo de buffer. Tudo o que está listado aqui está no repositório no commit `{commit}` e coberto pelos testes dele, mas nem tudo foi publicado: vinte e sete dos crates estão no [crates.io]({crateUrl}) na versão {version}, com a documentação no [docs.rs]({docsUrl}), e o que veio depois dessa versão, o `manguebyte-wasapi` entre isso, está listado em “Unreleased” no [changelog](repo:CHANGELOG.md). Para usá-lo agora, dependa do repositório.',
       'Isso é uma parte pequena do caminho. [O que falta](#missing) está listado com a mesma clareza.',
     ],
     cratesLabel: 'Crates',
@@ -285,7 +285,7 @@ export default {
     kicker: 'Como começar',
     heading: 'Do zero a um plugin',
     intro: [
-      'Tudo nesta página vem do README do repositório e dos seus dois plugins de exemplo, como estão no commit `{commit}`. Esse commit vem bem depois da [versão {version}]({releaseUrl}). O início rápido do README é o mesmo da versão publicada; os dois plugins agora também declaram a sua cauda com `Plugin::tail_samples`, que a versão publicada não tem.',
+      'Tudo nesta página vem do README do repositório e dos seus dois plugins de exemplo, como estão no commit `{commit}`. Esse commit vem depois da [versão {version}]({releaseUrl}). O início rápido do README e os dois plugins de exemplo são os mesmos da versão publicada; o que veio depois, e ainda não está no crates.io, está listado em “Unreleased” no [changelog](repo:CHANGELOG.md).',
       'Antes de construir em cima dele: o Manguebyte é jovem, a {version} é a segunda versão publicada, e **a API vai mudar antes da versão 1.0**. Os editores de plugin existem e são testados no CI; à mão, por enquanto só o editor CLAP do Mangue Pluck foi aberto num host.',
     ],
     steps: {
@@ -456,19 +456,25 @@ export default {
   caecilia: {
     title: 'Caecilia: um órgão de tubos virtual em Rust',
     description:
-      'A Caecilia é um órgão de tubos virtual de código aberto, escrito em Rust sobre o Manguebyte: programa próprio e plugins VST3 e CLAP. Baixe a versão alfa para Windows e ouça as demonstrações.',
+      'A Caecilia é um órgão de tubos virtual de código aberto, escrito em Rust sobre o Manguebyte: programa próprio e plugins VST3 e CLAP. Baixe a versão alfa para Windows ou Linux e ouça as demonstrações.',
     kicker: 'O ecossistema Manguebyte',
     heading: 'Caecilia',
     lede: 'Um órgão de tubos virtual de código aberto, escrito em Rust sobre o Manguebyte: programa próprio e plugins VST3 e CLAP.',
     status:
-      '**Alfa.** Esta é a primeira versão pública, ainda em desenvolvimento ativo, e o som ainda está sendo trabalhado.',
+      '**Alfa.** Ainda em desenvolvimento ativo, e o som ainda está sendo trabalhado.',
     logoAlt: 'O C dourado da Caecilia',
     download: 'Baixar para Windows (alfa)',
     source: 'Código no GitHub',
     downloadHeading: 'Baixar',
     downloadBody: [
-      'A versão **2.0.0-alpha.0** tem um [instalador para Windows de 64 bits](caecilia-windows), que instala o programa e os plugins VST3 e CLAP.',
-      'O instalador ainda não é assinado digitalmente, então o Windows SmartScreen pode avisar: escolha **Mais informações** e depois **Executar assim mesmo**. Os limites conhecidos e o SHA-256 estão nas [notas da versão](caecilia-release).',
+      'A versão **2.0.0-alpha.1** tem um [instalador para Windows de 64 bits](caecilia-windows), que instala o programa e os plugins VST3 e CLAP.',
+      'O instalador ainda não é assinado digitalmente, então o Windows SmartScreen pode avisar: escolha **Mais informações** e depois **Executar assim mesmo**. Os limites conhecidos estão nas [notas da versão](caecilia-release).',
+    ],
+    // Só aparece quando o arquivo do Linux existe (veja site.config.mjs).
+    downloadLinux: 'Baixar para Linux (alfa)',
+    downloadBodyLinux: [
+      'A versão para Linux (x86_64) é [um só `.tar.gz`](caecilia-linux) com o programa, o console e os plugins CLAP e VST3. Extraia e rode `./caecilia`. Ela só precisa da biblioteca do ALSA e da glibc 2.35 ou mais nova (Ubuntu 22.04, Debian 12 e Fedora 36 ou posteriores), e roda no X11, ou no Wayland pelo XWayland. Um `README-LINUX.txt` dentro dele explica como pôr o programa no seu menu e os plugins em `~/.clap` e `~/.vst3`, e um arquivo `.sha256` fica ao lado do download.',
+      'No Linux ainda não há diálogo de arquivo, porque a parte do framework para isso ainda está sendo feita: escolha um órgão pela linha de comando, com `--organ`. Os plugins carregam e soam num host de teste simples que o CI roda a cada build; não foram experimentados numa DAW no Linux, e a janela de editor do plugin em hosts Linux não está nesta versão. Só roda em X11 (XWayland no Wayland) e só em x86_64, e ainda não há pacotes de distribuição.',
     ],
     systems: [
       { id: 'windows', name: 'Windows', detail: '64 bits' },
@@ -571,13 +577,13 @@ export default {
     heading: 'Aratu',
     lede: 'Uma linguagem de live coding que se lê como música: compassos, tempos e figuras em primeiro lugar, em português, espanhol e inglês, no navegador. Em desenvolvimento, e tocando sobre o Manguebyte.',
     status:
-      '**Em desenvolvimento.** A linguagem lê, confere e agenda todos os exemplos do livro, e o editor roda no navegador sem instalar nada. Rodar dentro de uma DAW está planejado, e o [Aratu Bridge](#bridge) do Manguebyte é o caminho para chegar lá.',
+      '**Em desenvolvimento.** A linguagem lê, confere e agenda todos os exemplos do livro, e o editor roda no navegador sem instalar nada. O botão DAW toca a página pelo plugin [Aratu Bridge](#bridge) do Manguebyte, numa trilha da DAW, por enquanto [contra um plugin de mentira](proof:aratu-daw), ainda não numa DAW de verdade.',
     mascotAlt: 'Aratu, um caranguejo-do-mangue laranja de fones de ouvido programando música num notebook',
     tryIt: 'Experimente no navegador',
     whatHeading: 'O tempo do jeito que o músico conta',
     what: [
       'O Aratu é uma linguagem e um ambiente de live coding para quem sabe música. Compassos, fórmulas de compasso, figuras e andamento vêm primeiro, para que o que você digita fique disposto no tempo do jeito que um músico já pensa.',
-      'Os nomes das notas funcionam em solfejo (dó4 ré4 mi4) tanto quanto em letras, e as próprias palavras-chave podem ser escritas em português, espanhol ou inglês. Quando um compasso não fecha, o Aratu avisa com palavras de músico, em qualquer das três. Hoje ele roda no navegador; rodar dentro de uma DAW, acompanhando o transporte do host, está planejado.',
+      'Os nomes das notas funcionam em solfejo (dó4 ré4 mi4) tanto quanto em letras, e as próprias palavras-chave podem ser escritas em português, espanhol ou inglês. Quando um compasso não fecha, o Aratu avisa com palavras de músico, em qualquer das três. Ele roda no navegador, e um botão DAW o toca pelo plugin Aratu Bridge do Manguebyte, guiado pelo transporte do host ([por enquanto contra um plugin de mentira](proof:aratu-daw), ainda não numa DAW de verdade).',
     ],
     placesHeading: 'Três lugares no editor',
     places: [
@@ -598,7 +604,7 @@ export default {
     tasteIntro: 'Do README do Aratu. Um espaço separa os tempos, símbolos escritos juntos dividem o mesmo tempo (`cc` são duas colcheias), `_` sustenta e `-` é pausa; os acordes se escrevem como numa cifra, e as batidas com `d` e `u`.',
     engineHeading: 'Construído sobre o Manguebyte',
     engine:
-      'O editor toca pelo `manguebyte-web`, o motor do Manguebyte para o navegador: todas as vozes do painel de Sons, de instrumentos com samples a cordas modeladas, FM, órgão, baixo acid e synth, os efeitos de cada parte e o master com o limitador de true peak. No commit fixado do Aratu, as linhas de percussão brasileira, o golpe do violão e a palma (menos na 808) ainda tocam em sons provisórios do próprio Aratu, em Web Audio; o motor do Manguebyte agora [sintetiza esses sons em todos os kits de bateria](proof:web-percussion), no mesmo nível em cada um. O motor em si ainda está [em andamento](/roadmap/#phase-5): testado nativamente e no Node.js, com a demonstração experimentada uma vez no Chromium, ainda não sob carga num navegador.',
+      'O editor toca pelo `manguebyte-web`, o motor do Manguebyte para o navegador: todas as vozes do painel de Sons, de instrumentos com samples a cordas modeladas, FM, órgão, baixo acid e synth, os efeitos de cada parte e o master com o limitador de true peak. No commit fixado do Aratu, as linhas de percussão brasileira, o golpe do violão e a palma (menos na 808) ainda tocam em sons provisórios do próprio Aratu, em Web Audio; o motor do Manguebyte agora [sintetiza esses sons em todos os kits de bateria](proof:web-percussion), no mesmo nível em cada um. O motor é o Manguebyte no commit `44da4f1`, a versão 0.2.0 e alguns commits depois dela, compilado no CI do Aratu. Esse CI [confere o motor commitado contra a compilação do commit fixado](proof:aratu-engine-ci), roda nele os testes de JavaScript do próprio motor e, numa troca de motor, toca cinco dos exemplos no motor antigo e no novo e falha se uma peça ficar muda ou se o nível dela mudar mais de um decibel. As [notas do Aratu](proof:aratu-engine-update) dizem o que a atualização mudou no `manguebyte-web`: dois laços de mixagem, agora vetorizados, de modo que o som pode diferir um pouco do de antes; o que os crates por baixo ganharam desde então, como afinações, efeitos novos e filtros de sampler, o motor que o Aratu tem não oferece pelo JavaScript. O motor em si ainda está [em andamento](/roadmap/#phase-5): testado nativamente e no Node.js, com a demonstração experimentada uma vez no Chromium, ainda não sob carga num navegador.',
     bridgeHeading: 'Numa DAW: o Aratu Bridge',
     bridge: [
       'O [Aratu Bridge](repo:plugins/aratu-bridge/) do Manguebyte é um instrumento de exemplo, em CLAP, VST 3 e Audio Unit, que roda o motor do navegador dentro de uma DAW. A página manda para ele a música, não o áudio: as chamadas de controle e os registros de eventos que mandaria para o próprio motor, com o tempo contado em batidas, por um WebSocket em 127.0.0.1. O plugin toca tudo com o `manguebyte-web` compilado nativamente, no dispositivo da DAW e acompanhando o transporte dela, e o som cai numa trilha da DAW como o de qualquer outro instrumento. Uma sessão enviada por um socket de verdade sai igual, bit a bit, ao que o motor renderiza sozinho. Do lado da página, o [bridge.js](proof:bridge-js) oferece os mesmos métodos do motor no navegador, embora os seis que leem de volta o estado do motor, como `paramValue` e `partLevels`, não sejam respondidos pela rede; [o protocolo](proof:bridge-doc) está documentado, e ligá-lo ao Aratu é a parte que cabe ao próprio Aratu.',
@@ -607,6 +613,8 @@ export default {
     bridgeProofsIntro: 'O que comprova isso, no commit `{commit}`: três testes que rodam no CI do Manguebyte, o registro do teste à mão e a lista do que ainda falta:',
     nameHeading: 'Por que “Aratu”?',
     name: 'O aratu é um caranguejo do mangue, o mangue do Recife que deu nome ao manguebeat e ao Manguebyte.',
+    licenceHeading: 'Licença',
+    licence: 'O Aratu é software livre sob a GNU Affero General Public License, versão 3 ou posterior, com dois termos a mais: os trabalhos que contêm o Aratu mantêm a atribuição “Made with Aratu, by Alesson Lucas Oliveira de Queiroz”, e o nome e o mascote não são licenciados como marcas. O curso e o manual estão sob a CC BY-SA 4.0, e há uma licença comercial para usar sem as obrigações da AGPL ([o README dele](proof:aratu-licence)). O Manguebyte, sobre o qual ele toca, continua sob MIT ou Apache-2.0.',
     proofsHeading: 'O que os testes conferem',
     proofsIntro: 'O Aratu tem o seu próprio [repositório]({aratuUrl}) e CI, no commit `{aratuCommit}`. Estes testes rodam lá a cada commit:',
     readHeading: 'Leia mais',
