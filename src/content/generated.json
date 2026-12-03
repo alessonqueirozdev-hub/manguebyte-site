@@ -1,5 +1,5 @@
 {
-  "commit": "fad73cf65e26a3a9ce2dc04a4f7a65b7e56fc79a",
+  "commit": "711ed45edf2b1b32d3464b866ea28061d654ee38",
   "related": {
     "aratu": "2a2c95ac7f4af3562df61f4d38d4c68927ba672a"
   },
@@ -420,7 +420,7 @@
     "instruments-debt": {
       "repo": null,
       "file": "docs/TECH_DEBT.md",
-      "line": 72,
+      "line": 71,
       "name": "TECH_DEBT items 66 to 71",
       "test": false
     },
@@ -434,14 +434,14 @@
     "reaper-render": {
       "repo": null,
       "file": "docs/TECH_DEBT.md",
-      "line": 145,
+      "line": 147,
       "name": "TECH_DEBT: the REAPER renders, paid back",
       "test": false
     },
     "reaper-owed": {
       "repo": null,
       "file": "docs/TECH_DEBT.md",
-      "line": 63,
+      "line": 62,
       "name": "TECH_DEBT item 56",
       "test": false
     },
@@ -476,7 +476,7 @@
     "per-note-debt": {
       "repo": null,
       "file": "docs/TECH_DEBT.md",
-      "line": 82,
+      "line": 81,
       "name": "TECH_DEBT item 76",
       "test": false
     },
@@ -504,7 +504,7 @@
     "midi-out-debt": {
       "repo": null,
       "file": "docs/TECH_DEBT.md",
-      "line": 88,
+      "line": 87,
       "name": "TECH_DEBT item 82",
       "test": false
     },
@@ -518,22 +518,29 @@
     "ump-debt": {
       "repo": null,
       "file": "docs/TECH_DEBT.md",
-      "line": 96,
+      "line": 95,
       "name": "TECH_DEBT item 90",
       "test": false
     },
     "plugin-extras-debt": {
       "repo": null,
       "file": "docs/TECH_DEBT.md",
-      "line": 97,
+      "line": 96,
       "name": "TECH_DEBT item 91",
       "test": false
     },
     "ci-window-x11": {
       "repo": null,
       "file": ".github/workflows/ci.yml",
-      "line": 543,
+      "line": 562,
       "name": "CI job: Window probe (X11)",
+      "test": false
+    },
+    "ci-window-macos": {
+      "repo": null,
+      "file": ".github/workflows/ci.yml",
+      "line": 543,
+      "name": "CI job: Window probe (macOS)",
       "test": false
     },
     "x11-tests": {
@@ -543,6 +550,13 @@
       "name": "manguebyte-window/tests/x11.rs",
       "test": false
     },
+    "ci-dialogs-x11": {
+      "repo": null,
+      "file": ".github/workflows/ci.yml",
+      "line": 602,
+      "name": "CI step: file dialogs under Xvfb",
+      "test": false
+    },
     "x11-app-tests": {
       "repo": null,
       "file": "crates/manguebyte-window/tests/x11_app.rs",
@@ -550,11 +564,46 @@
       "name": "manguebyte-window/tests/x11_app.rs",
       "test": false
     },
+    "macos-tests": {
+      "repo": null,
+      "file": "crates/manguebyte-window/tests/macos.rs",
+      "line": null,
+      "name": "manguebyte-window/tests/macos.rs",
+      "test": false
+    },
+    "x11-editors-tests": {
+      "repo": null,
+      "file": "crates/manguebyte-host/tests/x11_editors.rs",
+      "line": null,
+      "name": "manguebyte-host/tests/x11_editors.rs",
+      "test": false
+    },
     "wasapi-exclusive-tests": {
       "repo": null,
       "file": "crates/manguebyte-devices/tests/exclusive.rs",
       "line": null,
       "name": "manguebyte-devices/tests/exclusive.rs",
+      "test": false
+    },
+    "web-effects-added": {
+      "repo": null,
+      "file": "crates/manguebyte-web/tests/effects_added.rs",
+      "line": null,
+      "name": "manguebyte-web/tests/effects_added.rs",
+      "test": false
+    },
+    "web-controllers": {
+      "repo": null,
+      "file": "crates/manguebyte-web/tests/controllers.rs",
+      "line": null,
+      "name": "manguebyte-web/tests/controllers.rs",
+      "test": false
+    },
+    "web-tuning": {
+      "repo": null,
+      "file": "crates/manguebyte-web/tests/tuning.rs",
+      "line": null,
+      "name": "manguebyte-web/tests/tuning.rs",
       "test": false
     },
     "ci-au": {
@@ -630,7 +679,7 @@
     "hotswap-debt": {
       "repo": null,
       "file": "docs/TECH_DEBT.md",
-      "line": 91,
+      "line": 90,
       "name": "TECH_DEBT item 85",
       "test": false
     },
@@ -679,7 +728,7 @@
     "bridge-same-bits": {
       "repo": null,
       "file": "plugins/aratu-bridge/tests/same_bits.rs",
-      "line": 245,
+      "line": 334,
       "name": "a_session_sent_over_the_bridge_sounds_as_the_engine_renders_it",
       "test": true
     },
@@ -693,7 +742,7 @@
     "bridge-heap": {
       "repo": null,
       "file": "plugins/aratu-bridge/tests/realtime.rs",
-      "line": 153,
+      "line": 172,
       "name": "processing_never_touches_the_heap_while_a_page_plays",
       "test": true
     },
@@ -714,7 +763,7 @@
     "bridge-debt": {
       "repo": null,
       "file": "docs/TECH_DEBT.md",
-      "line": 90,
+      "line": 89,
       "name": "TECH_DEBT item 84",
       "test": false
     },
@@ -1389,8 +1438,8 @@
       "lang": "toml",
       "ranges": [
         [
-          170,
-          171
+          175,
+          176
         ]
       ],
       "lines": [
@@ -1408,8 +1457,8 @@
       "lang": "bash",
       "ranges": [
         [
-          182,
-          183
+          187,
+          188
         ]
       ],
       "lines": [
@@ -1427,8 +1476,8 @@
       "lang": "rust",
       "ranges": [
         [
-          190,
-          207
+          195,
+          212
         ]
       ],
       "lines": [
@@ -1494,8 +1543,8 @@
       "lang": "rust",
       "ranges": [
         [
-          213,
-          230
+          218,
+          235
         ]
       ],
       "lines": [

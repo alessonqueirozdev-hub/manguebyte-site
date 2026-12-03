@@ -307,13 +307,22 @@ export const proofs = {
   'ump-debt': { file: 'docs/TECH_DEBT.md', find: '| 90 | ', name: 'TECH_DEBT item 90' },
   'plugin-extras-debt': { file: 'docs/TECH_DEBT.md', find: '| 91 | ', name: 'TECH_DEBT item 91' },
 
-  // Windows on Linux
+  // Windows on Linux and macOS, and the editors that open in them
   'ci-window-x11': { file: '.github/workflows/ci.yml', find: '  window-probe-x11:', name: 'CI job: Window probe (X11)' },
+  'ci-window-macos': { file: '.github/workflows/ci.yml', find: '  window-probe-macos:', name: 'CI job: Window probe (macOS)' },
   'x11-tests': { file: 'crates/manguebyte-window/tests/x11.rs', name: 'manguebyte-window/tests/x11.rs' },
+  'ci-dialogs-x11': { file: '.github/workflows/ci.yml', find: '- name: Show file dialogs to a fake portal under Xvfb', name: 'CI step: file dialogs under Xvfb' },
   'x11-app-tests': { file: 'crates/manguebyte-window/tests/x11_app.rs', name: 'manguebyte-window/tests/x11_app.rs' },
+  'macos-tests': { file: 'crates/manguebyte-window/tests/macos.rs', name: 'manguebyte-window/tests/macos.rs' },
+  'x11-editors-tests': { file: 'crates/manguebyte-host/tests/x11_editors.rs', name: 'manguebyte-host/tests/x11_editors.rs' },
 
   // WASAPI's exclusive mode
   'wasapi-exclusive-tests': { file: 'crates/manguebyte-devices/tests/exclusive.rs', name: 'manguebyte-devices/tests/exclusive.rs' },
+
+  // The browser engine's newer effects, tunings and controllers
+  'web-effects-added': { file: 'crates/manguebyte-web/tests/effects_added.rs', name: 'manguebyte-web/tests/effects_added.rs' },
+  'web-controllers': { file: 'crates/manguebyte-web/tests/controllers.rs', name: 'manguebyte-web/tests/controllers.rs' },
+  'web-tuning': { file: 'crates/manguebyte-web/tests/tuning.rs', name: 'manguebyte-web/tests/tuning.rs' },
 
   // Audio Units
   'ci-au': { file: '.github/workflows/ci.yml', find: '  au:', name: 'CI job: Audio Unit validation (auval)' },

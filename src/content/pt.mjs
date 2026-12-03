@@ -56,7 +56,7 @@ export default {
       'O Manguebyte é jovem. A versão {version} é a segunda publicada no crates.io. O que existe está testado e dá para usar, mas cobre uma parte pequena do caminho, a API vai mudar antes da versão 1.0, e dos editores de plugin só um foi aberto num host à mão.',
     sourceTitle: 'De onde este site tira os fatos',
     source:
-      'Cada afirmação, cada link de prova e cada trecho de código daqui foi lido do repositório do framework no commit [{commit}]({commitUrl}) ({date}), em que [os {ciJobs} jobs de CI passaram]({ciUrl}). Esse commit vem depois da [versão {version}]({releaseUrl}), commit `{releaseCommit}`, então nem tudo o que se descreve aqui está no crates.io ainda: o orçamento de processador gasto pelos instrumentos, um tipo de registrador SIMD e tabelas de consulta, o modo exclusivo do WASAPI e o seu crate `manguebyte-wasapi` e janelas no Linux, listados em “Unreleased” no [changelog](repo:CHANGELOG.md), por enquanto só estão no repositório. O repositório é a autoridade; se os dois divergirem, é o site que está desatualizado.',
+      'Cada afirmação, cada link de prova e cada trecho de código daqui foi lido do repositório do framework no commit [{commit}]({commitUrl}) ({date}), em que [os {ciJobs} jobs de CI passaram]({ciUrl}). Esse commit vem depois da [versão {version}]({releaseUrl}), commit `{releaseCommit}`, então nem tudo o que se descreve aqui está no crates.io ainda: o orçamento de processador gasto pelos instrumentos, um tipo de registrador SIMD e tabelas de consulta, o modo exclusivo do WASAPI e o seu crate `manguebyte-wasapi`, janelas no Linux e no macOS, editores de plugin em hosts no Linux, diálogos de arquivo no Linux, e os efeitos, afinações e controladores novos do motor do navegador, listados em “Unreleased” no [changelog](repo:CHANGELOG.md), por enquanto só estão no repositório. O repositório é a autoridade; se os dois divergirem, é o site que está desatualizado.',
     legalTitle: 'Nomes e marcas',
     legal:
       'O Manguebyte é um projeto independente. Não é afiliado, patrocinado nem endossado pelos criadores do JUCE, pela Steinberg, pela Apple, pela Avid, pela Cockos ou pelo projeto CLAP. JUCE é marca do seu respectivo dono e CLAP é o nome do seu próprio projeto; os dois são citados apenas para descrever o que este framework pretende ser e com o que ele trabalha. VST é marca registrada da Steinberg Media Technologies GmbH. ASIO é marca da Steinberg Media Technologies GmbH, registrada na Europa e em outros países. Audio Units, Mac e macOS são marcas da Apple Inc. AAX e Pro Tools são marcas da Avid Technology, Inc. REAPER é marca da Cockos Incorporated.',
@@ -87,7 +87,7 @@ export default {
     ctaStart: 'Como começar',
     ctaSource: 'Ler o código',
     young:
-      '**Versão {version}, no [crates.io]({crateUrl}).** O projeto é jovem e a API vai mudar antes da versão 1.0. Os editores de plugin abrem em janelas Win32 e são testados no CI; à mão, até agora só um foi aberto num host: o do Mangue Pluck, no REAPER. [Veja o que falta](/features/#missing).',
+      '**Versão {version}, no [crates.io]({crateUrl}).** O projeto é jovem e a API vai mudar antes da versão 1.0. Os editores de plugin abrem em janelas Win32 e são testados no CI, e no repositório, desde essa versão, também em janelas X11, no `Xvfb`; à mão, até agora só um foi aberto num host: o do Mangue Pluck, no REAPER. [Veja o que falta](/features/#missing).',
     ring: 'Caranguejos com cérebro · Crabs with brains · ',
 
     proof: {
@@ -474,7 +474,7 @@ export default {
     downloadLinux: 'Baixar para Linux (alfa)',
     downloadBodyLinux: [
       'A versão para Linux (x86_64) é [um só `.tar.gz`](caecilia-linux) com o programa, o console e os plugins CLAP e VST3. Extraia e rode `./caecilia`. Ela só precisa da biblioteca do ALSA e da glibc 2.35 ou mais nova (Ubuntu 22.04, Debian 12 e Fedora 36 ou posteriores), e roda no X11, ou no Wayland pelo XWayland. Um `README-LINUX.txt` dentro dele explica como pôr o programa no seu menu e os plugins em `~/.clap` e `~/.vst3`, e um arquivo `.sha256` fica ao lado do download.',
-      'No Linux ainda não há diálogo de arquivo, porque a parte do framework para isso ainda está sendo feita: escolha um órgão pela linha de comando, com `--organ`. Os plugins carregam e soam num host de teste simples que o CI roda a cada build; não foram experimentados numa DAW no Linux, e a janela de editor do plugin em hosts Linux não está nesta versão. Só roda em X11 (XWayland no Wayland) e só em x86_64, e ainda não há pacotes de distribuição.',
+      'No Linux ainda não há diálogo de arquivo, porque esta versão saiu antes de o framework ter um: escolha um órgão pela linha de comando, com `--organ`. Os plugins carregam e soam num host de teste simples que o CI roda a cada build; não foram experimentados numa DAW no Linux, e a janela de editor do plugin em hosts Linux não está nesta versão. Só roda em X11 (XWayland no Wayland) e só em x86_64, e ainda não há pacotes de distribuição.',
     ],
     systems: [
       { id: 'windows', name: 'Windows', detail: '64 bits' },

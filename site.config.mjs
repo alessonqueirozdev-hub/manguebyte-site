@@ -13,12 +13,12 @@ export default {
   // and, at a release, `release`; run
   // `node tools/sync.mjs`, review the content files, then build.
   source: {
-    commit: 'fad73cf65e26a3a9ce2dc04a4f7a65b7e56fc79a',
-    date: '2026-12-02',
+    commit: '711ed45edf2b1b32d3464b866ea28061d654ee38',
+    date: '2026-12-03',
     // The GitHub Actions run of that commit, for the "green in CI" links.
-    ciRun: '46787645049',
+    ciRun: '47120690126',
     // How many jobs that run has, all of which passed.
-    ciJobs: 30,
+    ciJobs: 31,
     // The latest release, and where it was published. Today the pinned
     // commit is the release itself, v0.2.0, and the pages that name the
     // release say that what they describe is on crates.io. If the pin moves
