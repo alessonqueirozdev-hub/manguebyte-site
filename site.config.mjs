@@ -48,10 +48,10 @@ export default {
       repo: 'alessonqueirozdev-hub/Caecilia',
       // Where the installers are published. Each system is listed in the
       // page's text only once it has a file there.
-      release: 'https://github.com/alessonqueirozdev-hub/Caecilia/releases/tag/v2.0.0-alpha.1',
-      windows: 'https://github.com/alessonqueirozdev-hub/Caecilia/releases/download/v2.0.0-alpha.1/Caecilia-Setup-2.0.0-alpha.1-x64.exe',
+      release: 'https://github.com/alessonqueirozdev-hub/Caecilia/releases/tag/v2.0.0-alpha.2',
+      windows: 'https://github.com/alessonqueirozdev-hub/Caecilia/releases/download/v2.0.0-alpha.2/Caecilia-Setup-2.0.0-alpha.2-x64.exe',
       // The address of each system's installer, once it has one.
-      linux: 'https://github.com/alessonqueirozdev-hub/Caecilia/releases/download/v2.0.0-alpha.1/Caecilia-2.0.0-alpha.1-linux-x86_64.tar.gz',
+      linux: 'https://github.com/alessonqueirozdev-hub/Caecilia/releases/download/v2.0.0-alpha.2/Caecilia-2.0.0-alpha.2-linux-x86_64.tar.gz',
       macos: null,
       playlist: 'PLeH-pPhG59Eo',
       videos: ['inWo58q_7Nk', 'JHh-7zB8bJQ', 'mVf4Q_gmbrA', '2raCsKsKtAI'],
