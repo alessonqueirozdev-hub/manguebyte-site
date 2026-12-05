@@ -473,7 +473,7 @@ export default {
     // Só aparece quando o arquivo do Linux existe (veja site.config.mjs).
     downloadLinux: 'Baixar para Linux (alfa)',
     downloadBodyLinux: [
-      'A versão para Linux (x86_64) é [um só `.tar.gz`](caecilia-linux) com o programa, o console e os plugins CLAP e VST3, com um arquivo `.sha256` ao lado. Extraia e rode `./caecilia`. Ela precisa da glibc 2.35 ou mais nova (Ubuntu 22.04, Debian 12 e Fedora 36 ou posteriores), e roda no X11, ou no Wayland pelo XWayland. Os órgãos vão em `~/.config/caecilia/organs`, onde a página Organs do console os lista, ou vêm pela linha de comando, com `--organ`; não há botão para abrir um arquivo, nem no Linux nem no Windows.',
+      'A versão para Linux (x86_64) é [um só `.tar.gz`](caecilia-linux) com o programa, o console e os plugins CLAP e VST3, com um arquivo `.sha256` ao lado. Extraia e rode `./caecilia`. Ela só precisa da biblioteca do ALSA e da glibc 2.35 ou mais nova (Ubuntu 22.04, Debian 12 e Fedora 36 ou posteriores), e roda no X11, ou no Wayland pelo XWayland. Os órgãos vão em `~/.config/caecilia/organs`, onde a página Organs do console os lista, ou vêm pela linha de comando, com `--organ`; não há botão para abrir um arquivo, nem no Linux nem no Windows.',
       'Num host no Linux, o console dos plugins CLAP e VST3 abre dentro da janela do host. Cada build confere isso num servidor X virtual, nos dois formatos: ele abre no seu tamanho, roda pelo loop do host, aceita a escala do host e uma janela menor, e fecha e abre de novo sem deixar nada para trás. Nenhuma DAW no Linux o experimentou ainda. Só roda em X11 (XWayland no Wayland) e só em x86_64, e ainda não há pacotes de distribuição.',
     ],
     systems: [
